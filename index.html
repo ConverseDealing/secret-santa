@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Գաղտնի Ձմեռ Պապ</title>
+<style>
+/* VOICE: festive office party, warm but tidy — a bank's own New Year card.
+   IDEA: a tree garland of Converse "C" baubles hanging over a night-navy band; the draw is a gift tag.
+   PICTURE: hanging pattern baubles + falling snow above; the working card (name pick / gift tag) sits on top.
+   COLOUR and TYPE: navy #002369 dominant, orange #ff6900 accent, blue #1ea0f0 support, #e1e6eb ground; Montserrat Arm (corporate).
+   LAYOUT: full-width hero, one overlapping card column up to 1100px, two-column home on wide screens, stacked on phones. */
+@font-face{font-family:"Montserrat Arm";src:url(fonts/MontserratArm-Light.otf) format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:"Montserrat Arm";src:url(fonts/MontserratArm-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Montserrat Arm";src:url(fonts/MontserratArm-Medium.otf) format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"Montserrat Arm";src:url(fonts/MontserratArm-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;
+--navy:#002369;--orange:#ff6900;--blue:#1ea0f0;--grey:#aab9c3;--ink0:#141414;
+--bg:light-dark(#e1e6eb,#081230);--card:light-dark(#ffffff,#0f1c44);--ink:light-dark(#141414,#eef2f7);
+--head:light-dark(#002369,#ffffff);--muted:light-dark(#4f5f6e,#aab9c3);--line:light-dark(#d3dbe2,#22336a);
+--soft:light-dark(#f2f5f8,#14245a);--hero:light-dark(#002369,#001a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Montserrat Arm",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.hero{position:relative;background:radial-gradient(120% 90% at 50% 0%,#0a3a9a 0%,var(--hero) 60%);color:#fff;padding:0 max(5vw,16px) 140px;overflow:hidden}
+.brand{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:18px 0;max-width:1100px;margin:0 auto}
+.brand .logo{height:46px;width:auto;flex:none}
+.brand .dept{padding-left:14px;margin-left:4px;border-left:1.5px solid rgba(255,255,255,.35);font-size:14px;line-height:1.25;font-weight:500;color:#fff;white-space:nowrap}
+@media(max-width:600px){.brand .logo{height:34px}.brand .dept{font-size:11.5px;padding-left:10px}}
+.brand .sp{flex:1}
+.adminbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-size:14px}
+.adminbtn:hover{background:rgba(255,255,255,.22)}
+.garland{position:absolute;inset:86px 0 0;pointer-events:none;z-index:1}
+.bauble{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 6s ease-in-out infinite alternate}
+.bauble i{width:2px;background:linear-gradient(#ffffff00,#ffffffaa)}
+.bauble span{width:14px;height:10px;border-radius:3px 3px 1px 1px;background:linear-gradient(#ffd2ad,#ff6900);margin-bottom:-3px;position:relative;z-index:1}
+.bauble img{display:block;border-radius:50%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.snow{position:absolute;inset:0;z-index:0;pointer-events:none}
+.snow b{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,520px,0);opacity:0}}
+.intro{position:relative;z-index:2;text-align:center;max-width:640px;margin:84px auto 0}
+.intro h1{font-size:clamp(34px,6vw,52px);line-height:1.05}
+.intro p{margin:14px auto 0;font-weight:300;font-size:17px;color:#dfe8f4;max-width:520px}
+main{position:relative;z-index:4;max-width:1100px;margin:-100px auto 0;padding:0 max(4vw,14px) 60px}
+.card{background:var(--card);border-radius:22px;box-shadow:0 20px 50px -20px rgba(0,20,70,.35);padding:clamp(20px,3.5vw,40px)}
+.card+.card,.grid+.card{margin-top:22px}
+.lbl{font-size:13px;color:var(--muted);font-weight:500}
+h2{font-size:clamp(24px,3vw,32px);color:var(--head)}
+h3{font-size:18px;color:var(--head)}
+.muted{color:var(--muted)}
+.msg{text-align:center;padding:30px 10px}
+.msg img{width:64px;margin-bottom:14px}
+.msg p{max-width:460px;margin:10px auto 0}
+.search{width:100%;margin:18px 0 14px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);font-size:16px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.nm{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.nm:hover:not(:disabled){border-color:var(--blue)}
+.nm .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--grey)}
+.nm[aria-pressed=true]{border-color:var(--orange);background:light-dark(#fff3ea,#2a1f2a)}
+.nm[aria-pressed=true] .dot{border:5px solid var(--orange)}
+.nm:disabled{opacity:.5;cursor:not-allowed}
+.nm small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.btn:hover:not(:disabled){filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--head);border:1.5px solid var(--line)}
+.btn.navy{background:var(--navy)}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:13px}
+.btn.danger{background:transparent;color:#d0342c;border:1.5px solid light-dark(#f1c7c4,#5a2430)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(0,15,50,.6);display:grid;place-items:center;padding:16px}
+.overlay[hidden]{display:none}
+.dlg{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:28px;text-align:center}
+.dlg h3{font-size:22px;margin-bottom:8px}
+.dlg .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.lightbox img{max-width:min(92vw,900px);max-height:86vh;border-radius:14px;background:#fff}
+/* gift tag */
+.tagwrap{display:grid;place-items:center;padding:10px 0 4px}
+.gifttag{position:relative;width:min(100%,460px);background:linear-gradient(135deg,var(--navy),#0a3a9a);color:#fff;border-radius:22px 22px 22px 22px;padding:46px 28px 34px;text-align:center;overflow:hidden}
+.gifttag::before{content:"";position:absolute;top:16px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 4px var(--orange)}
+.gifttag .bg{position:absolute;right:-70px;bottom:-70px;width:220px;opacity:.18}
+.gifttag .lbl{color:#cfe0f5}
+.reel{font-size:clamp(28px,5vw,42px);font-weight:700;min-height:1.3em;margin:10px 0 6px;position:relative}
+.reel.spin{filter:blur(.6px);opacity:.85}
+.reel.done{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+/* home */
+.hello{color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.recip{position:relative;overflow:hidden}
+.recip .who{display:flex;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.recip .who img{width:62px;height:62px;flex:none}
+.recip .who h2{font-size:clamp(26px,4vw,38px)}
+.amount{background:linear-gradient(135deg,#ff6900,#f9a77a);color:#fff}
+.amount .lbl{color:#fff3e8}
+.amount .big{font-size:clamp(34px,4.5vw,46px);font-weight:700;line-height:1.05;white-space:nowrap;margin:6px 0 2px}
+.amount .big small{font-size:.45em;font-weight:500;margin-left:6px}
+.facts{margin-top:0;display:grid;gap:12px}
+.fact{display:flex;gap:12px;align-items:flex-start}
+.fact img{width:26px;height:26px;flex:none;margin-top:2px}
+.fact b{display:block;color:var(--head)}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.wi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--soft)}
+.wi .ph{width:72px;height:72px;border-radius:12px;object-fit:cover;cursor:zoom-in;background:#fff;display:block}
+.wi .noph{width:72px;height:72px;border-radius:12px;display:grid;place-items:center;background:var(--card)}
+.wi .noph img{width:30px;opacity:.6}
+.wi .t{font-weight:500;overflow-wrap:anywhere}
+.wi a{color:var(--blue);font-size:14px;overflow-wrap:anywhere}
+.empty{padding:22px;border:1.5px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted)}
+.form{display:grid;gap:10px;margin:16px 0 18px;padding:16px;border-radius:16px;border:1.5px solid var(--line)}
+.form input[type=text],.form input[type=url],.adm input,.adm textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);font-size:16px}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.file{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px dashed var(--grey);cursor:pointer;font-size:14px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.prev{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.status{font-size:13px;color:var(--muted);min-height:1.2em}
+.err{color:#d0342c}
+/* admin */
+#admin{margin-top:22px}
+.adm h2{display:flex;align-items:center;gap:10px}
+.adm h2 img{width:28px}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.adm label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.adm textarea{min-height:110px;resize:vertical}
+.prog{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0 18px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#9fd3f5)}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plist li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.plist .n{flex:1;font-weight:700;min-width:120px}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.p0{background:light-dark(#e1e6eb,#22336a);color:var(--muted)}
+.p1{background:light-dark(#dff1fd,#123a66);color:light-dark(#0b6aa8,#9fd3f5)}
+.p2{background:light-dark(#ffeadb,#4a2a14);color:light-dark(#b14a00,#ffb27a)}
+.foot{text-align:center;font-size:13px;color:var(--muted);padding:10px 0 30px}
+@media(max-width:1280px){.b-wide{display:none}}
+.hello h2{color:#fff}.hello .muted{color:#cfe0f5}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{padding-bottom:120px}.intro{margin-top:60px;padding:0 50px}.intro p{font-size:15px}.bauble img{width:56px!important;height:56px!important}.bauble i{height:40px!important}.b-hide{display:none}.wi{grid-template-columns:auto minmax(0,1fr)}.wi .del{grid-column:1/-1;justify-self:end}}
+@media(prefers-reduced-motion:reduce){.bauble,.snow b,.reel.done{animation:none}.snow{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="snow" id="snow"></div>
+  <div class="garland" aria-hidden="true">
+    <div class="bauble" style="left:3%;animation-delay:-1s"><i style="height:70px"></i><span></span><img src="img/ball-blue.png" width="110" height="110" alt=""></div>
+    <div class="bauble b-hide" style="left:13%;animation-delay:-3s"><i style="height:90px"></i><span></span><img src="img/mark-orange.png" width="54" height="54" alt=""></div>
+    <div class="bauble b-hide b-wide" style="left:21%;animation-delay:-2s"><i style="height:24px"></i><span></span><img src="img/ball-white.png" width="70" height="70" alt=""></div>
+    <div class="bauble b-hide b-wide" style="right:21%;animation-delay:-4s"><i style="height:70px"></i><span></span><img src="img/ball-orange.png" width="80" height="80" alt=""></div>
+    <div class="bauble b-hide" style="right:16%;animation-delay:-2.5s"><i style="height:120px"></i><span></span><img src="img/mark-blue.png" width="46" height="46" alt=""></div>
+    <div class="bauble" style="right:3%;animation-delay:-.5s"><i style="height:60px"></i><span></span><img src="img/ball-orange.png" width="124" height="124" alt=""></div>
+  </div>
+  <div class="brand">
+    <img class="logo" src="img/logo.png" alt="Converse Bank" width="214" height="60"><span class="dept">Investment<br>Department</span><span class="sp"></span>
+    <button class="adminbtn" id="adminBtn" hidden>Ադմին</button>
+  </div>
+  <div class="intro">
+    <h1 id="title">Գաղտնի Ձմեռ Պապ</h1>
+    <p id="sub">Ընտրիր քո անունը, հաստատիր և իմացիր, թե ով է քո թոռնիկը։</p>
+  </div>
+</header>
+
+<main>
+  <div id="app"><div class="card msg"><img src="img/mark-gray.png" alt=""><p class="muted">Բեռնվում է…</p></div></div>
+  <section class="card adm" id="admin" hidden>
+    <h2><img src="img/mark-navy.png" alt="">Ադմինի վահանակ</h2>
+    <p class="muted">Միայն դու ես տեսնում այս բաժինը։ Ով ում է վիճակվել՝ այստեղ ցույց չի տրվում։ <button class="btn ghost sm" id="aOut">Դուրս գալ</button></p>
+    <div class="agrid">
+      <label>Խաղի անվանումը<input id="aTitle" type="text" maxlength="60"></label>
+      <label>Նվերի գումարը (AMD)<input id="aAmount" type="text" inputmode="numeric" maxlength="12"></label>
+      <label>Նվերների փոխանակման օրը<input id="aDate" type="date"></label>
+    </div>
+    <div class="frow"><button class="btn navy" id="aSave">Պահպանել կարգավորումները</button><span class="status" id="aSaveSt"></span></div>
+    <h3 style="margin-top:28px">Մասնակիցներ</h3>
+    <div class="prog"><i id="aProg" style="width:0"></i></div>
+    <p class="lbl" id="aCount" style="margin-top:-10px"></p>
+    <ul class="plist" id="aList"></ul>
+    <label style="margin-top:18px">Ավելացնել մասնակիցներ — ամեն տողում մեկ անուն<textarea id="aNames" placeholder="Անի Պետրոսյան&#10;Արամ Սարգսյան&#10;…"></textarea></label>
+    <div class="frow" style="margin-top:10px"><button class="btn" id="aAdd">Ավելացնել</button><span class="status" id="aAddSt"></span></div>
+    <div class="bar"><span class="muted" style="font-size:14px">Զրոյացնելը ջնջում է բոլոր ընտրությունները և վիճակահանությունը։ Ցանկությունները մնում են։</span><button class="btn danger" id="aReset">Զրոյացնել ամբողջ խաղը</button></div>
+  </section>
+  <p class="foot">Converse Bank · Ամանոր · <a href="#admin" id="admLink" style="color:inherit">Ադմինի մուտք</a></p>
+</main>
+
+<div class="overlay" id="dlg" hidden><div class="dlg" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><p class="muted" id="dlgP"></p><div class="row"><button class="btn ghost" id="dlgNo">Ոչ</button><button class="btn" id="dlgYes">Այո</button></div></div></div>
+<div class="overlay" id="login" hidden><form class="dlg" id="loginF" style="text-align:left"><h3>Ադմինի մուտք</h3>
+  <label class="lbl" style="display:grid;gap:6px;margin-top:14px">Ադմինի գաղտնաբառ<input id="lP" type="password" autocomplete="current-password" required class="search" style="margin:0"></label>
+  <p class="status err" id="lSt"></p><div class="row"><button type="button" class="btn ghost" id="lNo">Չեղարկել</button><button class="btn navy" id="lGo">Մուտք</button></div></form></div>
+<div class="overlay lightbox" id="lb" hidden><img id="lbImg" alt=""></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
